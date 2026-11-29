@@ -5,6 +5,9 @@ import {
   SearchX,
 } from 'lucide-react';
 
+import Hero from '../components/Hero';
+import CategoryCards from '../components/CategoryCards';
+
 import ProductGrid from '../components/ProductGrid';
 import CategoryFilter from '../components/CategoryFilter';
 import SearchBar from '../components/SearchBar';
@@ -16,7 +19,7 @@ const categoryOrder = {
   electronics: 3,
 };
 
-function Catalogue({ products, loading, error, onRetry }) {
+function Catalogue({ products, loading, error, onRetry, onDelete }) {
   const [searchParams, setSearchParams] = useSearchParams();
 
   const search = searchParams.get('search') || '';
@@ -62,17 +65,13 @@ function Catalogue({ products, loading, error, onRetry }) {
   return (
     <main className="catalogue-page">
 
-      <header className="catalogue-heading">
-        <span className="eyebrow">
-          THE MUSE COLLECTION
-        </span>
+      <Hero />
 
-        <h1>Find your muse.</h1>
-
-        <p>
-          Timeless pieces for your everyday elegance.
-        </p>
-      </header>
+<CategoryCards
+  onSelect={value =>
+    updateParam('category', value)
+  }
+/>
 
       <section id="collection">
 
@@ -158,7 +157,9 @@ function Catalogue({ products, loading, error, onRetry }) {
           </div>
 
         ) : (
-          <ProductGrid products={filteredProducts} />
+          <ProductGrid products={filteredProducts}
+            onDelete={onDelete}
+          />
         )}
 
       </section>

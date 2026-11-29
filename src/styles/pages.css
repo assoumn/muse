@@ -345,3 +345,44 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* =========================
+   Details Delete Button
+========================= */
+
+.details-delete-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  width: 100%;
+  padding: 16px 24px;
+
+  background: transparent;
+  color: var(--color-danger);
+
+  border: 1px solid #D8B5B5;
+  border-radius: var(--radius-full);
+
+  font-size: 13px;
+  font-weight: 500;
+
+  transition: var(--transition);
+}
+
+.details-delete-button:hover {
+  background: #F5E1E1;
+  border-color: var(--color-danger);
+}
+/* Homepage spacing */
+
+.catalogue-page {
+  padding-top: 12px;
+}
+
+@media (max-width: 768px) {
+  .catalogue-page {
+    padding-top: 8px;
+  }
+}
