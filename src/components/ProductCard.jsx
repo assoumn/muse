@@ -1,67 +1,71 @@
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { ArrowUpRight, Star } from 'lucide-react';
 
 const categoryLabels = {
-  jewelery: 'Jewellery',
-  "women's clothing": 'Women',
-  "men's clothing": 'Men',
-  electronics: 'Tech',
+    jewelery: 'Jewellery',
+    "women's clothing": 'Women',
+    "men's clothing": 'Men',
+    electronics: 'Tech',
 };
 
 function ProductCard({ product }) {
-  return (
-    <article className="product-card">
+    const location = useLocation();
+    const from = location.pathname + location.search;
 
-      <div className="product-card-top">
-        <span className="category-badge">
-          {categoryLabels[product.category] || product.category}
-        </span>
-      </div>
+    return (
+        <article className="product-card">
 
-      <Link
-        to={`/products/${product.id}`}
-        className="product-image"
-      >
-        <img
-          src={product.image}
-          alt={product.title}
-          loading="lazy"
-        />
-      </Link>
+            <div className="product-card-top">
+                <span className="category-badge">
+                    {categoryLabels[product.category] || product.category}
+                </span>
+            </div>
 
-      <div className="product-info">
+            <Link
+                to={`/products/${product.id}`}
+                state={{ from }}
+                className="product-image"
+            >
+                <img
+                    src={product.image}
+                    alt={product.title}
+                    loading="lazy"
+                />
+            </Link>
 
-        <h3 className="product-title">
-          {product.title}
-        </h3>
+            <div className="product-info">
 
-        <div className="product-rating">
-          <Star size={14} fill="currentColor" />
-          <span>{product.rating?.rate ?? 'N/A'}</span>
-          <span className="rating-count">
-            ({product.rating?.count ?? 0})
-          </span>
-        </div>
+                <h3 className="product-title">
+                    {product.title}
+                </h3>
 
-        <div className="product-bottom">
+                <div className="product-rating">
+                    <Star size={14} fill="currentColor" />
+                    <span>{product.rating?.rate ?? 'N/A'}</span>
+                    <span className="rating-count">
+                        ({product.rating?.count ?? 0})
+                    </span>
+                </div>
 
-          <span className="product-price">
-            ${product.price.toFixed(2)}
-          </span>
+                <div className="product-bottom">
 
-          <Link
-            to={`/products/${product.id}`}
-            className="details-button"
-            aria-label={`View ${product.title}`}
-          >
-            <ArrowUpRight size={21} />
-          </Link>
+                    <span className="product-price">
+                        ${product.price.toFixed(2)}
+                    </span>
 
-        </div>
-      </div>
+                    <Link
+                        to={`/products/${product.id}`}
+                        state={{ from }}
+                        className="details-button"
+                        aria-label={`View ${product.title}`}
+                    >
+                    </Link>
 
-    </article>
-  );
+                </div>
+            </div>
+
+        </article>
+    );
 }
 
 export default ProductCard;

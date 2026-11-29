@@ -7,6 +7,8 @@ import NotFound from './pages/NotFound';
 
 import { getProducts } from './services/productService';
 
+import Navbar from './components/Navbar';
+
 function App() {
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -44,6 +46,8 @@ function App() {
   }
 
   return (
+    <>
+    <Navbar />
     <Routes>
       <Route
         path="/"
@@ -58,18 +62,20 @@ function App() {
       />
 
       <Route
-        path="/products/:id"
-        element={
-          <ProductDetails
-            products={products}
-            loading={loading}
-            error={error}
-          />
-        }
-      />
+  path="/products/:id"
+  element={
+    <ProductDetails
+      products={products}
+      loading={loading}
+      error={error}
+      onRetry={retry}
+    />
+  }
+/>
 
       <Route path="*" element={<NotFound />} />
     </Routes>
+     </>
   );
 }
 
